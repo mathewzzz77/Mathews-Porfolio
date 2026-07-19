@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%">
+  <defs>
+    <!-- Texture Paper Background -->
+    <linearGradient id="paperBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f0e0e" />
+      <stop offset="100%" stop-color="#080808" />
+    </linearGradient>
+  </defs>
+
+  <style>
+    .font-heavy { font-family: 'Syne', 'Inter', -apple-system, sans-serif; font-weight: 900; }
+    .font-mono { font-family: 'Courier New', monospace; font-weight: 500; }
+    .color-red { fill: #E63946; }
+    .color-white { fill: #f1faee; }
+    .color-dark { fill: #1d3557; }
+    .color-muted { fill: #495057; }
+  </style>
+
+  <!-- Background -->
+  <rect width="800" height="800" fill="url(#paperBg)" />
+
+  <!-- Geometric Grid Design Elements -->
+  <rect x="80" y="80" width="300" height="300" fill="#E63946" opacity="0.9" />
+  <rect x="420" y="80" width="300" height="300" fill="none" stroke="#f1faee" stroke-width="8" />
+
+  <!-- Diagonal Strike Line -->
+  <line x1="80" y1="380" x2="720" y2="380" stroke="#f1faee" stroke-width="4" />
+  <line x1="80" y1="400" x2="720" y2="400" stroke="#E63946" stroke-width="4" />
+
+  <!-- Large Bold Typography -->
+  <text x="80" y="520" class="font-heavy color-white" font-size="90" letter-spacing="-4">GRID.</text>
+  <text x="80" y="610" class="font-heavy color-red" font-size="90" letter-spacing="-4">SYSTEMS.</text>
+  <text x="80" y="700" class="font-heavy color-white" font-size="90" letter-spacing="-4">1968</text>
+
+  <!-- Minimalist Swiss Details -->
+  <g transform="translate(500, 480)">
+    <text x="0" y="0" class="font-mono color-white" font-size="12" letter-spacing="1">DESIGN PHILOSOPHY</text>
+    <text x="0" y="25" class="font-mono color-muted" font-size="11">
+      <tspan x="0" dy="0">ORDER AND STRUCTURE</tspan>
+      <tspan x="0" dy="18">ARE NOT SHACKLES.</tspan>
+      <tspan x="0" dy="18">THEY ARE THE ONLY</tspan>
+      <tspan x="0" dy="18">WAY TO FREEDOM.</tspan>
+    </text>
+    <text x="0" y="140" class="font-heavy color-red" font-size="28">CH-800</text>
+  </g>
+</svg>

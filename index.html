@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mathews — Portfolio | Premium Graphic & Web Design</title>
+  <meta name="description"
+    content="Portfolio of Mathews, a premium graphic designer specializing in poster designs, Instagram branding, and sleek static webpage layouts.">
+  <link rel="icon" type="image/png" href="./img/logo.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Styling -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+
+  <!-- Background Noise & Gradients Grid -->
+  <div class="bg-noise"></div>
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+
+  <!-- Header / Navigation -->
+  <header class="header">
+    <div class="container header-container">
+      <a href="#" class="logo" id="logo-link">M<span>.</span></a>
+
+      <nav class="nav" id="main-nav">
+        <ul class="nav-list">
+          <li><a href="#work" class="nav-link">Work</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#services" class="nav-link">Services</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-cta">
+        <a href="#contact" class="btn btn-primary btn-magnetic" id="header-contact-btn">Let's Connect</a>
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button class="menu-toggle" id="menu-toggle-btn" aria-label="Toggle Menu">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="container hero-container">
+      <div class="hero-label reveal-text">VISUAL STORYTELLER & DESIGNER</div>
+
+      <h1 class="hero-title reveal-text">
+        MATHEWS
+      </h1>
+
+      <div class="hero-subtitle reveal-text">
+        Crafting high-impact poster designs, tactile digital branding, and minimal static webpage experiences.
+      </div>
+
+      <div class="hero-actions reveal-fade">
+        <a href="#work" class="btn btn-secondary">Explore Work</a>
+        <a href="#contact" class="btn btn-text">Get in Touch <svg width="15" height="15" viewBox="0 0 15 15" fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <path d="M3.75 11.25L11.25 3.75M11.25 3.75H5.625M11.25 3.75V9.375" stroke="currentColor" stroke-width="1.5"
+              stroke-linecap="round" stroke-linejoin="round" />
+          </svg></a>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <div class="scroll-mouse">
+        <div class="scroll-wheel"></div>
+      </div>
+      <span>SCROLL DOWN</span>
+    </div>
+  </section>
+
+  <!-- Showcase / Work Section -->
+  <section class="work" id="work">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-meta">SELECTED WORKS</div>
+        <h2 class="section-title">CREATIVE ARCHIVE</h2>
+      </div>
+
+      <!-- Filter Categories -->
+      <div class="filter-container">
+        <button class="filter-btn active" data-filter="all">All Projects</button>
+        <button class="filter-btn" data-filter="posters">Poster Design</button>
+        <button class="filter-btn" data-filter="web">Web Design</button>
+        <button class="filter-btn" data-filter="instagram">Social Posters</button>
+      </div>
+
+      <!-- Works Grid -->
+      <div class="work-grid" id="work-grid">
+
+        <!-- Poster 1 -->
+        <div class="work-item" data-category="posters" id="project-poster-1">
+          <div class="work-card">
+            <div class="work-img-wrapper">
+              <img src="./assets/poster1.png" alt="Cyberpunk Poster Design" class="work-img">
+              <div class="work-overlay">
+                <span class="view-btn">View Artwork</span>
+              </div>
+            </div>
+            <div class="work-info">
+              <span class="work-cat">Poster Design</span>
+              <h3 class="work-item-title">Cyberpunk Dystopia</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- Poster 2 -->
+        <div class="work-item" data-category="posters" id="project-poster-2">
+          <div class="work-card">
+            <div class="work-img-wrapper">
+              <img src="assets/poster3.png" alt="Swiss Typographic Poster" class="work-img">
+              <div class="work-overlay">
+                <span class="view-btn">View Artwork</span>
+              </div>
+            </div>
+            <div class="work-info">
+              <span class="work-cat">Poster Design</span>
+              <h3 class="work-item-title">Swiss Grid System</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- Poster 3 -->
+        <div class="work-item" data-category="posters" id="project-poster-3">
+          <div class="work-card">
+            <div class="work-img-wrapper">
+              <img src="assets/poster5.png" alt="Surreal Cosmic Art Poster" class="work-img">
+              <div class="work-overlay">
+                <span class="view-btn">View Artwork</span>
+              </div>
+            </div>
+            <div class="work-info">
+              <span class="work-cat">Poster Design</span>
+              <h3 class="work-item-title">Cosmic Spheres</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- Web Project 1 -->
+        <div class="work-item" data-category="web" id="project-web-1">
+          <div class="work-card web-mockup-card" data-iframe-url="https://fern-co.vercel.app/">
+            <div class="work-img-wrapper">
+              <img src="assets/web.png" alt="Sleek Dark Mode Landing Page Mockup" class="work-img">
+              <div class="work-overlay">
+                <span class="view-btn">Inspect Layout</span>
+              </div>
+            </div>
+            <div class="work-info">
+              <span class="work-cat">Web Design (Static)</span>
+              <h3 class="work-item-title">Fern & Co.</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- Instagram 1 -->
+        <div class="work-item" data-category="instagram" id="project-insta-1">
+          <div class="work-card">
+            <div class="work-img-wrapper">
+              <img src="assets/inst1.png" alt="Instagram Post Design 1" class="work-img">
+              <div class="work-overlay">
+                <span class="view-btn">View Artwork</span>
+              </div>
+            </div>
+            <div class="work-info">
+              <span class="work-cat">Social Poster</span>
+              <h3 class="work-item-title">Future Directions</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- Instagram 2 -->
+        <div class="work-item" data-category="instagram" id="project-insta-2">
+          <div class="work-card">
+            <div class="work-img-wrapper">
+              <img src="assets/inst2.png" alt="Instagram Post Design 2" class="work-img">
+              <div class="work-overlay">
+                <span class="view-btn">View Artwork</span>
+              </div>
+            </div>
+            <div class="work-info">
+              <span class="work-cat">Social Poster</span>
+              <h3 class="work-item-title">Grid Philosophy</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- Instagram 3 -->
+        <div class="work-item" data-category="instagram" id="project-insta-3">
+          <div class="work-card">
+            <div class="work-img-wrapper">
+              <img src="assets/inst3.png" alt="Instagram Post Design 3" class="work-img">
+              <div class="work-overlay">
+                <span class="view-btn">View Artwork</span>
+              </div>
+            </div>
+            <div class="work-info">
+              <span class="work-cat">Social Poster</span>
+              <h3 class="work-item-title">Geometric Ratio</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- Instagram 4 -->
+        <div class="work-item" data-category="instagram" id="project-insta-4">
+          <div class="work-card">
+            <div class="work-img-wrapper">
+              <img src="assets/inst5.png" alt="Instagram Post Design 4" class="work-img">
+              <div class="work-overlay">
+                <span class="view-btn">View Artwork</span>
+              </div>
+            </div>
+            <div class="work-info">
+              <span class="work-cat">Social Poster</span>
+              <h3 class="work-item-title">Liquid Shaders</h3>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section (No Image of Mathews) -->
+  <section class="about" id="about">
+    <div class="container about-container">
+      <div class="about-text-column">
+        <div class="section-meta">ABOUT THE DESIGNER</div>
+        <h2 class="section-title">CREATIVE PHILOSOPHY</h2>
+
+        <p class="about-desc">
+          I am Mathews, an independent graphic designer focused on visual tension, structured layouts, and vibrant
+          dark-mode aesthetics. By breaking down conventional layout concepts and using extreme typographic hierarchies,
+          I build graphics that command focus in an overcrowded landscape.
+        </p>
+        <p class="about-desc">
+          Whether constructing silk-screen printed posters, curating interactive Instagram feeds, or structuring
+          high-fidelity static web screens, my goal remains constant: blending geometric perfection with surreal visual
+          textures to create memorable visual solutions.
+        </p>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-num">3+</div>
+            <div class="stat-label">Years Experience</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">50+</div>
+            <div class="stat-label">Posters Designed</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">20+</div>
+            <div class="stat-label">Clients Worldwide</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Graphic Abstract Placeholder (No Mathews Photo) -->
+      <div class="about-graphic-column">
+        <div class="abstract-box">
+          <div class="circle-ring ring-1"></div>
+          <div class="circle-ring ring-2"></div>
+          <div class="circle-ring ring-3"></div>
+          <div class="branding-stamp">M. DESIGN STUDIO</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-meta">MY CAPABILITIES</div>
+        <h2 class="section-title">CORE SPECIALTIES</h2>
+      </div>
+
+      <div class="services-grid">
+        <!-- Service 1 -->
+        <div class="service-card">
+          <div class="service-num">01</div>
+          <h3 class="service-title">Poster Designing</h3>
+          <p class="service-text">Visualizing concepts in physical and digital formats. High-contrast typography, gritty
+            halftone textures, and striking focal points that claim attention instantly.</p>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="service-card">
+          <div class="service-num">02</div>
+          <h3 class="service-title">Instagram Identity</h3>
+          <p class="service-text">Cohesive social design templates, editorial grid curations, and vector layouts that
+            establish a compelling and unified brand aesthetic across mobile feeds.</p>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="service-card">
+          <div class="service-num">03</div>
+          <h3 class="service-title">Static Webpages</h3>
+          <p class="service-text">Design and high-fidelity markup of static, fast-loading, and visually captivating
+            portfolio landing pages featuring glassmorphism elements and smooth motion details.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section (Static client-side with elegant validation/success state) -->
+  <section class="contact" id="contact">
+    <div class="container contact-container">
+      <div class="contact-info-column">
+        <div class="section-meta">GET IN TOUCH</div>
+        <h2 class="section-title">START A PROJECT</h2>
+        <p class="contact-desc">
+          Have an idea for a bold poster campaign, an Instagram branding sprint, or want to build a stunning static web
+          landing page? Let's build something premium together.
+        </p>
+
+        <div class="contact-links">
+          <div class="contact-link-item">
+            <span class="contact-label">EMAIL</span>
+            <!-- <a href="mailto:mathewsgintoe@gmail.com" class="contact-val">mathewsgintoe@gmail.com</a> -->
+          </div>
+          <div class="contact-link-item">
+            <span class="contact-label">PHONE</span>
+            <a href="tel:+917510195013" class="contact-val">+91 75101 95013</a>
+          </div>
+          <div class="contact-link-item">
+            <span class="contact-label">LOCATION</span>
+            <span class="contact-val">Available Globally / Remote</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form Wrapper -->
+      <div class="contact-form-column">
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="form-group">
+            <input type="text" id="name" name="name" class="form-input" placeholder=" " required>
+            <label for="name" class="form-label">YOUR NAME</label>
+            <span class="form-error">Please enter your name</span>
+          </div>
+
+          <div class="form-group">
+            <input type="email" id="email" name="email" class="form-input" placeholder=" " required>
+            <label for="email" class="form-label">YOUR EMAIL</label>
+            <span class="form-error">Please enter a valid email address</span>
+          </div>
+
+          <div class="form-group">
+            <select id="project-type" name="project-type" class="form-input" required>
+              <option value="" disabled selected hidden></option>
+              <option value="poster">Poster Design</option>
+              <option value="instagram">Instagram Branding</option>
+              <option value="web">Static Webpage</option>
+              <option value="other">General Creative Request</option>
+            </select>
+            <label for="project-type" class="form-label select-label">PROJECT TYPE</label>
+            <span class="form-error">Please select a project type</span>
+          </div>
+
+          <div class="form-group">
+            <textarea id="message" name="message" class="form-input" rows="4" placeholder=" " required></textarea>
+            <label for="message" class="form-label">TELL ME ABOUT YOUR PROJECT</label>
+            <span class="form-error">Please enter a project description</span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full btn-magnetic" id="submit-btn">Send Message</button>
+        </form>
+
+        <!-- Elegant Custom Success State (Hidden by default) -->
+        <div class="form-success-message" id="form-success">
+          <div class="success-icon-wrapper">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5" />
+              <path d="M8.5 12.5L10.5 14.5L15.5 9.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3>Message Sent!</h3>
+          <p>Thank you for reaching out, Mathews will review your inquiry and connect with you shortly.</p>
+          <button class="btn btn-secondary btn-sm" id="reset-form-btn">Send Another Message</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-left">
+        <a href="#" class="logo">M<span>.</span></a>
+        <p class="footer-tagline">Elevating graphic and digital products with bold visual structure.</p>
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-link-group">
+          <span class="footer-label">SOCIAL</span>
+          <a href="https://www.instagram.com/posteva__/" class="footer-link" target="_blank" rel="noopener">Instagram (@posteva__)</a>
+          <a href="#" class="footer-link" target="_blank" rel="noopener">Behance</a>
+          <a href="#" class="footer-link" target="_blank" rel="noopener">Dribbble</a>
+        </div>
+        <div class="footer-link-group">
+          <span class="footer-label">NAVIGATION</span>
+          <a href="#work" class="footer-link">Selected Work</a>
+          <a href="#about" class="footer-link">Philosophy</a>
+          <a href="#services" class="footer-link">Capabilities</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <div class="footer-copyright">
+        &copy; 2026 MATHEWS. All rights reserved. Built for static web hosting.
+      </div>
+      <div class="footer-top-link">
+        <a href="#home">Back to Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox-modal">
+    <button class="lightbox-close" id="lightbox-close-btn" aria-label="Close Lightbox">&times;</button>
+    <div class="lightbox-content">
+      <img src="" alt="Zoomed view" class="lightbox-img" id="lightbox-img">
+      <iframe src="" class="lightbox-iframe" id="lightbox-iframe" frameborder="0"></iframe>
+      <div class="lightbox-caption" id="lightbox-caption">
+        <span class="lightbox-cat" id="lightbox-cat"></span>
+        <h4 class="lightbox-title" id="lightbox-title"></h4>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="app.js"></script>
+</body>
+
+</html>
