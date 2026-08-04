@@ -203,35 +203,33 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ==========================================================================
-     8. CLIENT-SIDE CONTACT FORM VALIDATION & SUCCESS STATE
+     8. CLIENT-SIDE CONTACT FORM VALIDATION & EMAIL SUBMISSION
      ========================================================================== */
-  const contactForm = document.getElementById('contact-form');
+  const contactForm      = document.getElementById('contact-form');
   const successContainer = document.getElementById('form-success');
-  const resetFormBtn = document.getElementById('reset-form-btn');
+  const resetFormBtn     = document.getElementById('reset-form-btn');
+  const submitBtn        = document.getElementById('submit-btn');
 
   if (contactForm && successContainer) {
-    contactForm.addEventListener('submit', (e) => {
+
+    contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      
+
+      // --- Validation ---
       let isFormValid = true;
       const inputs = contactForm.querySelectorAll('.form-input');
-      
+
       inputs.forEach(input => {
         const formGroup = input.parentElement;
-        
-        // Custom simple validation
         if (input.hasAttribute('required')) {
           let isValid = true;
-          
           if (input.tagName === 'SELECT') {
             isValid = input.value !== '';
           } else if (input.type === 'email') {
-            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            isValid = emailRegex.test(input.value);
+            isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value);
           } else {
             isValid = input.value.trim() !== '';
           }
-          
           if (!isValid) {
             formGroup.classList.add('has-error');
             isFormValid = false;
@@ -240,44 +238,83 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         }
       });
-      
-      // If validation passes, simulate sending message (100% static)
-      if (isFormValid) {
-        // Collect form data for static mock presentation
-        const formData = new FormData(contactForm);
-        console.log('Sending message dynamically (Static Site Simulation):', {
-          name: formData.get('name'),
-          email: formData.get('email'),
-          project: formData.get('project-type'),
-          message: formData.get('message')
+
+      if (!isFormValid) return;
+
+      // --- Loading state ---
+      const originalBtnHTML = submitBtn.innerHTML;
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = `
+        <span>Sending</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round" style="animation:spin 0.8s linear infinite">
+          <path d="M21 12a9 9 0 1 1-6.219-8.56"/>
+        </svg>`;
+
+      // --- Send via Formsubmit AJAX ---
+      const formData = new FormData(contactForm);
+
+      try {
+        const response = await fetch('https://formsubmit.co/ajax/mathewsgintoe@gmail.com', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            name:           formData.get('name'),
+            email:          formData.get('email'),
+            'project-type': formData.get('project-type'),
+            message:        formData.get('message'),
+            _subject:       'New Project Inquiry — Posteva Portfolio',
+            _template:      'table',
+            _captcha:       'false'
+          })
         });
-        
-        // Hide Form and Show Success Animation
-        contactForm.style.opacity = '0';
-        contactForm.style.pointerEvents = 'none';
-        
-        setTimeout(() => {
-          contactForm.style.display = 'none';
-          successContainer.classList.add('active');
-        }, 500);
+
+        const result = await response.json();
+        console.log('Formsubmit response:', result); // Debug — remove after testing
+
+        if (response.ok && (result.success === 'true' || result.success === true)) {
+          // Success → show animated success screen
+          contactForm.style.opacity = '0';
+          contactForm.style.pointerEvents = 'none';
+          setTimeout(() => {
+            contactForm.style.display = 'none';
+            successContainer.classList.add('active');
+          }, 500);
+        } else {
+          throw new Error(result.message || 'Server error');
+        }
+
+      } catch (err) {
+        console.error('Form submission error:', err); // Debug — remove after testing
+
+        // Restore button and show inline error
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnHTML;
+
+        let errMsg = contactForm.querySelector('.form-send-error');
+        if (!errMsg) {
+          errMsg = document.createElement('p');
+          errMsg.className = 'form-send-error';
+          errMsg.style.cssText = 'color:#E05C7A;font-size:13px;text-align:center;margin-top:-10px;';
+          contactForm.appendChild(errMsg);
+        }
+        errMsg.textContent = 'Something went wrong. Please try again or email directly.';
+        setTimeout(() => errMsg && errMsg.remove(), 5000);
       }
     });
-    
-    // Reset state for sending another message
+
+    // --- Reset form after success ---
     if (resetFormBtn) {
       resetFormBtn.addEventListener('click', () => {
-        // Reset values
         contactForm.reset();
-        
-        // Remove error states from fields
-        const formGroups = contactForm.querySelectorAll('.form-group');
-        formGroups.forEach(group => group.classList.remove('has-error'));
-        
-        // Hide success container and show form
+        contactForm.querySelectorAll('.form-group').forEach(g => g.classList.remove('has-error'));
         successContainer.classList.remove('active');
-        
         setTimeout(() => {
           contactForm.style.display = 'flex';
+          submitBtn.disabled = false;
           setTimeout(() => {
             contactForm.style.opacity = '1';
             contactForm.style.pointerEvents = 'auto';
@@ -285,20 +322,12 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 300);
       });
     }
-    
-    // Clear validation error dynamically on user input changes
-    const inputs = contactForm.querySelectorAll('.form-input');
-    inputs.forEach(input => {
-      input.addEventListener('input', () => {
-        const formGroup = input.parentElement;
-        formGroup.classList.remove('has-error');
-      });
-      
+
+    // --- Clear errors on input ---
+    contactForm.querySelectorAll('.form-input').forEach(input => {
+      input.addEventListener('input', () => input.parentElement.classList.remove('has-error'));
       if (input.tagName === 'SELECT') {
-        input.addEventListener('change', () => {
-          const formGroup = input.parentElement;
-          formGroup.classList.remove('has-error');
-        });
+        input.addEventListener('change', () => input.parentElement.classList.remove('has-error'));
       }
     });
   }
